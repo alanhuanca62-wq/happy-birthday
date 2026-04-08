@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Karen!</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0020;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Dancing Script', cursive;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== CASCADA ===== */
+  #cascade-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .drop {
+    position: absolute;
+    top: -60px;
+    width: 3px;
+    border-radius: 50px;
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-60px); opacity: 0.8; }
+    80% { opacity: 0.5; }
+    100% { transform: translateY(110vh); opacity: 0; }
+  }
+
+  /* ===== COUNTDOWN ===== */
+  #countdown {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    background: rgba(10,0,32,0.92);
+  }
+
+  #count-num {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(120px, 30vw, 200px);
+    color: #fff;
+    text-shadow: 0 0 40px #ff69b4, 0 0 80px #a855f7;
+    animation: pop 0.8s ease-out forwards;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(3); opacity: 0; }
+    60% { transform: scale(0.9); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes popOut {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0); opacity: 0; }
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  #main {
+    position: relative;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  /* ===== HAPPY BIRTHDAY WORDS ===== */
+  #hb-words {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    min-height: 100px;
+  }
+
+  .hb-word {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(26px, 7vw, 42px);
+    color: #fff;
+    text-shadow: 0 0 20px #ff69b4, 0 0 40px #a855f7;
+    opacity: 0;
+    transform: translateY(-40px) scale(0.5);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+
+  .hb-word.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* special colors */
+  .hb-word:nth-child(1) { color: #ff69b4; }
+  .hb-word:nth-child(2) { color: #fff; }
+  .hb-word:nth-child(3) { color: #ffd700; }
+  .hb-word:nth-child(4) { color: #ff69b4; }
+  .hb-word:nth-child(5) { color: #a855f7; }
+
+  /* ===== HEART ===== */
+  #heart-container {
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .heart {
+    font-size: 80px;
+    color: #ff1744;
+    animation: heartbeat 0.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ff1744);
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.35); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.2); }
+    70% { transform: scale(1); }
+  }
+
+  /* ===== DANCER SECTION ===== */
+  #dancer-section {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #dancer-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(22px, 6vw, 36px);
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700, 0 0 40px #ff69b4;
+    text-align: center;
+    animation: rainbow 3s linear infinite;
+  }
+
+  @keyframes rainbow {
+    0% { color: #ff69b4; text-shadow: 0 0 20px #ff69b4; }
+    20% { color: #ffd700; text-shadow: 0 0 20px #ffd700; }
+    40% { color: #a855f7; text-shadow: 0 0 20px #a855f7; }
+    60% { color: #00e5ff; text-shadow: 0 0 20px #00e5ff; }
+    80% { color: #ff4081; text-shadow: 0 0 20px #ff4081; }
+    100% { color: #ff69b4; text-shadow: 0 0 20px #ff69b4; }
+  }
+
+  /* ===== SVG DANCER ===== */
+  #dancer-svg {
+    width: 200px;
+    height: 250px;
+    animation: danceBounce 0.5s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 15px #ff69b4);
+  }
+
+  @keyframes danceBounce {
+    from { transform: translateY(0) rotate(-3deg); }
+    to { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  /* ===== FRASES ===== */
+  #phrases {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  .phrase {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(16px, 4.5vw, 22px);
+    color: #fff;
+    text-align: center;
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+    text-shadow: 0 0 10px rgba(255,105,180,0.5);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,105,180,0.2);
+    border-radius: 12px;
+    padding: 10px 18px;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confettiFall linear forwards;
+    z-index: 200;
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== STARS BG ===== */
+  .star {
+    position: fixed;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle 2s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; }
+    to { opacity: 0.8; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cascada de gotas -->
+<div id="cascade-container"></div>
+
+<!-- Countdown overlay -->
+<div id="countdown">
+  <div id="count-num">3</div>
+</div>
+
+<!-- Main content -->
+<div id="main">
+  <!-- Palabras Happy Birthday to Karen -->
+  <div id="hb-words">
+    <span class="hb-word" id="w0">Happy</span>
+    <span class="hb-word" id="w1">Birthday</span>
+    <span class="hb-word" id="w2">to</span>
+    <span class="hb-word" id="w3">Karen</span>
+    <span class="hb-word" id="w4">🎂</span>
+  </div>
+
+  <!-- Corazón latiendo -->
+  <div id="heart-container">
+    <div class="heart">❤️</div>
+  </div>
+
+  <!-- Muñequito bailando -->
+  <div id="dancer-section">
+    <div id="dancer-title">Happy Birthday!</div>
+    <svg id="dancer-svg" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+      <!-- PASTEL -->
+      <g id="cake">
+        <rect x="60" y="175" width="80" height="50" rx="5" fill="#ff69b4"/>
+        <rect x="60" y="175" width="80" height="18" rx="3" fill="#ff9ec8"/>
+        <rect x="73" y="193" width="14" height="32" rx="2" fill="#fff0"/>
+        <line x1="73" y1="185" x2="73" y2="193" stroke="#ff4081" stroke-width="2"/>
+        <line x1="87" y1="185" x2="87" y2="193" stroke="#a855f7" stroke-width="2"/>
+        <line x1="101" y1="185" x2="101" y2="193" stroke="#ffd700" stroke-width="2"/>
+        <line x1="115" y1="185" x2="115" y2="193" stroke="#00e5ff" stroke-width="2"/>
+        <!-- velas -->
+        <rect x="70" y="168" width="6" height="18" rx="2" fill="#ffd700"/>
+        <rect x="84" y="165" width="6" height="21" rx="2" fill="#a855f7"/>
+        <rect x="98" y="168" width="6" height="18" rx="2" fill="#ff69b4"/>
+        <rect x="112" y="165" width="6" height="21" rx="2" fill="#00e5ff"/>
+        <!-- llamas -->
+        <ellipse cx="73" cy="166" rx="4" ry="6" fill="#ffd700" opacity="0.9"/>
+        <ellipse cx="87" cy="163" rx="4" ry="6" fill="#ff6600" opacity="0.9"/>
+        <ellipse cx="101" cy="166" rx="4" ry="6" fill="#ffd700" opacity="0.9"/>
+        <ellipse cx="115" cy="163" rx="4" ry="6" fill="#ff6600" opacity="0.9"/>
+        <!-- decoraciones pastel -->
+        <circle cx="80" cy="200" r="4" fill="#fff"/>
+        <circle cx="100" cy="205" r="4" fill="#ffd700"/>
+        <circle cx="120" cy="200" r="4" fill="#fff"/>
+        <text x="100" y="218" text-anchor="middle" font-size="11" fill="#fff" font-family="Arial">Karen</text>
+      </g>
+
+      <!-- MUÑEQUITO -->
+      <!-- cabeza -->
+      <circle cx="100" cy="60" r="28" fill="#FFD5A8"/>
+      <!-- pelo -->
+      <ellipse cx="100" cy="40" rx="28" ry="16" fill="#7B3F00"/>
+      <ellipse cx="82" cy="52" rx="10" ry="20" fill="#7B3F00"/>
+      <ellipse cx="118" cy="52" rx="10" ry="20" fill="#7B3F00"/>
+      <!-- ojos felices -->
+      <path d="M88 58 Q91 54 94 58" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M106 58 Q109 54 112 58" stroke="#333" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- sonrisa -->
+      <path d="M90 70 Q100 80 110 70" stroke="#e05" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- mejillas -->
+      <circle cx="86" cy="68" r="7" fill="#ffb3b3" opacity="0.5"/>
+      <circle cx="114" cy="68" r="7" fill="#ffb3b3" opacity="0.5"/>
+      <!-- cuerpo -->
+      <rect x="78" y="87" width="44" height="52" rx="8" fill="#ff69b4"/>
+      <!-- detalle camiseta -->
+      <path d="M78 95 Q100 108 122 95" stroke="#ff4081" stroke-width="2" fill="none"/>
+      <!-- cuello -->
+      <rect x="92" y="85" width="16" height="10" rx="4" fill="#FFD5A8"/>
+      <!-- brazo izquierdo (levantado bailando) -->
+      <g id="arm-left">
+        <line x1="78" y1="95" x2="52" y2="75" stroke="#FFD5A8" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="48" cy="72" r="8" fill="#FFD5A8"/>
+      </g>
+      <!-- brazo derecho (abajo) -->
+      <g id="arm-right">
+        <line x1="122" y1="95" x2="148" y2="115" stroke="#FFD5A8" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="152" cy="118" r="8" fill="#FFD5A8"/>
+      </g>
+      <!-- pierna izquierda -->
+      <g id="leg-left">
+        <line x1="88" y1="138" x2="75" y2="168" stroke="#a855f7" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="71" cy="172" rx="10" ry="6" fill="#ff4081" transform="rotate(-20,71,172)"/>
+      </g>
+      <!-- pierna derecha -->
+      <g id="leg-right">
+        <line x1="112" y1="138" x2="128" y2="162" stroke="#a855f7" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="132" cy="166" rx="10" ry="6" fill="#ff4081" transform="rotate(20,132,166)"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Frases -->
+  <div id="phrases"></div>
+</div>
+
+<script>
+const phrases = [
+  "¡Que este día sea tan especial como tú! 🌸",
+  "Que todos tus sueños se hagan realidad 💫",
+  "Eres una persona increíble, Karen 🌟",
+  "Que la felicidad te acompañe siempre 🎊",
+  "¡Mil años más de vida y amor! ❤️",
+  "Que este año nuevo de vida sea el mejor 🥂",
+  "Te mereces todo lo bueno del mundo 🌈",
+  "Happy Birthday, que vivas muchos años más! 🎂"
+];
+
+// ===== ESTRELLAS =====
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s;animation-duration:${1+Math.random()*2}s`;
+  document.body.appendChild(s);
+}
+
+// ===== CASCADA =====
+const colors = ['#ff69b4','#a855f7','#ffd700','#00e5ff','#fff','#ff4081','#7efff5'];
+const container = document.getElementById('cascade-container');
+
+function createDrop() {
+  const d = document.createElement('div');
+  d.className = 'drop';
+  const h = Math.random() * 60 + 20;
+  d.style.cssText = `
+    left:${Math.random()*100}%;
+    height:${h}px;
+    background:${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:${Math.random()*2+1}s;
+    animation-delay:${Math.random()*3}s;
+    opacity:${Math.random()*0.5+0.3};
+    width:${Math.random()*3+1}px;
+  `;
+  container.appendChild(d);
+  setTimeout(() => d.remove(), 4000);
+}
+
+setInterval(createDrop, 80);
+
+// ===== COUNTDOWN =====
+let count = 3;
+const countEl = document.getElementById('count-num');
+const countOverlay = document.getElementById('countdown');
+
+function nextCount() {
+  count--;
+  if (count > 0) {
+    countEl.style.animation = 'none';
+    countEl.offsetHeight;
+    countEl.style.animation = 'pop 0.8s ease-out forwards';
+    countEl.textContent = count;
+    setTimeout(nextCount, 1000);
+  } else {
+    countOverlay.style.animation = 'popOut 0.5s ease forwards';
+    setTimeout(() => {
+      countOverlay.style.display = 'none';
+      startMain();
+    }, 500);
+  }
+}
+
+setTimeout(nextCount, 1000);
+
+// ===== MAIN SEQUENCE =====
+function startMain() {
+  const main = document.getElementById('main');
+  main.style.display = 'flex';
+  showWords();
+}
+
+// ===== WORDS =====
+function showWords() {
+  const words = document.querySelectorAll('.hb-word');
+  words.forEach((w, i) => {
+    setTimeout(() => {
+      w.classList.add('show');
+    }, i * 400);
+  });
+  setTimeout(showHeart, words.length * 400 + 500);
+}
+
+// ===== HEART =====
+function showHeart() {
+  const hc = document.getElementById('heart-container');
+  hc.style.display = 'flex';
+  setTimeout(() => {
+    hc.style.display = 'none';
+    showDancer();
+  }, 2000);
+}
+
+// ===== DANCER =====
+function showDancer() {
+  const ds = document.getElementById('dancer-section');
+  ds.style.display = 'flex';
+  launchConfetti();
+  setTimeout(showPhrases, 1200);
+}
+
+// ===== PHRASES =====
+function showPhrases() {
+  const ph = document.getElementById('phrases');
+  ph.style.display = 'flex';
+  phrases.forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = 'phrase';
+    div.style.animationDelay = `${i * 0.4}s`;
+    div.textContent = p;
+    ph.appendChild(div);
+  });
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const confColors = ['#ff69b4','#ffd700','#a855f7','#00e5ff','#ff4081','#fff','#7efff5'];
+  for (let i = 0; i < 80; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `
+        left:${Math.random()*100}%;
+        background:${confColors[Math.floor(Math.random()*confColors.length)]};
+        width:${Math.random()*10+5}px;
+        height:${Math.random()*10+5}px;
+        border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+        animation-duration:${Math.random()*2+2}s;
+        animation-delay:0s;
+      `;
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, i * 30);
+  }
+  setTimeout(launchConfetti, 5000);
+}
+
+// ===== DANCE ARMS =====
+let armAngle = 0;
+setInterval(() => {
+  armAngle = armAngle === 0 ? 1 : 0;
+  const armL = document.getElementById('arm-left');
+  const armR = document.getElementById('arm-right');
+  const legL = document.getElementById('leg-left');
+  const legR = document.getElementById('leg-right');
+  if (armL) {
+    armL.style.transform = armAngle ? 'rotate(15deg)' : 'rotate(-15deg)';
+    armR.style.transform = armAngle ? 'rotate(-15deg)' : 'rotate(15deg)';
+    legL.style.transform = armAngle ? 'rotate(10deg)' : 'rotate(-10deg)';
+    legR.style.transform = armAngle ? 'rotate(-10deg)' : 'rotate(10deg)';
+  }
+}, 400);
+</script>
+</body>
+</html>
