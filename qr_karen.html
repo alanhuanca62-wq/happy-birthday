@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code - Happy Birthday Karen</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0020;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Dancing Script', cursive;
+    padding: 30px 20px;
+    gap: 24px;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(24px, 6vw, 40px);
+    color: #ff69b4;
+    text-shadow: 0 0 20px #ff69b4, 0 0 40px #a855f7;
+    text-align: center;
+    animation: rainbow 4s linear infinite;
+  }
+
+  @keyframes rainbow {
+    0% { color: #ff69b4; text-shadow: 0 0 20px #ff69b4; }
+    33% { color: #ffd700; text-shadow: 0 0 20px #ffd700; }
+    66% { color: #a855f7; text-shadow: 0 0 20px #a855f7; }
+    100% { color: #ff69b4; text-shadow: 0 0 20px #ff69b4; }
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid rgba(255,105,180,0.4);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(168,85,247,0.3);
+  }
+
+  #qr-canvas {
+    border-radius: 12px;
+    border: 3px solid #ff69b4;
+    box-shadow: 0 0 30px rgba(255,105,180,0.5);
+  }
+
+  p {
+    font-size: clamp(14px, 4vw, 18px);
+    color: #fff;
+    text-align: center;
+    opacity: 0.9;
+    line-height: 1.5;
+  }
+
+  .emoji-row {
+    font-size: 28px;
+    letter-spacing: 8px;
+    animation: bounce 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+  }
+
+  .url-box {
+    background: rgba(168,85,247,0.1);
+    border: 1px solid rgba(168,85,247,0.4);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: #a855f7;
+    word-break: break-all;
+    text-align: center;
+    font-family: monospace;
+    cursor: pointer;
+  }
+
+  .note {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+  }
+
+  .star {
+    position: fixed;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle 2s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; }
+    to { opacity: 0.7; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎂 Happy Birthday Karen! 🎂</h1>
+
+<div class="card">
+  <div class="emoji-row">🎉🎊✨💕</div>
+  <canvas id="qr-canvas" width="240" height="240"></canvas>
+  <p>¡Escanea este código QR para ver la sorpresa de cumpleaños!</p>
+  <div class="url-box" id="url-display" onclick="copyURL()">Cargando URL...</div>
+  <p class="note">Toca la URL para copiarla · Click para abrir</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// Stars background
+for (let i = 0; i < 50; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 3 + 1;
+  s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s;animation-duration:${1+Math.random()*2}s;z-index:0;`;
+  document.body.appendChild(s);
+}
+
+// The birthday card URL
+// When hosted, this should point to the actual happy_birthday_karen.html file
+// For now we use a placeholder that shows the file name
+const birthdayURL = window.location.origin + window.location.pathname.replace('qr_karen.html', 'happy_birthday_karen.html');
+
+document.getElementById('url-display').textContent = birthdayURL;
+
+// Generate QR
+const canvas = document.getElementById('qr-canvas');
+try {
+  new QRCode(canvas, {
+    text: birthdayURL,
+    width: 240,
+    height: 240,
+    colorDark: '#2d0060',
+    colorLight: '#fff0f8',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+} catch(e) {
+  // Fallback: draw placeholder
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#fff0f8';
+  ctx.fillRect(0,0,240,240);
+  ctx.fillStyle = '#ff69b4';
+  ctx.font = 'bold 14px Arial';
+  ctx.textAlign = 'center';
+  ctx.fillText('Abre el archivo', 120, 110);
+  ctx.fillText('happy_birthday_karen.html', 120, 130);
+  ctx.fillText('en tu navegador', 120, 150);
+}
+
+function copyURL() {
+  navigator.clipboard.writeText(birthdayURL).then(() => {
+    const el = document.getElementById('url-display');
+    const prev = el.textContent;
+    el.textContent = '✅ ¡Copiado!';
+    el.style.color = '#7efff5';
+    setTimeout(() => { el.textContent = prev; el.style.color = '#a855f7'; }, 1500);
+  }).catch(() => {
+    window.open(birthdayURL, '_blank');
+  });
+}
+</script>
+</body>
+</html>
